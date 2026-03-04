@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта, Ирюсик! 💐</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #f48fb1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.3);
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #c2185b;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #880e4f;
+            text-align: center;
+            margin: 30px 0;
+            font-weight: 600;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ec407a 0%, #d81b60 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn-yes:nth-child(2):hover {
+            background: linear-gradient(135deg, #d81b60 0%, #c2185b 100%);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .message-container {
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+            display: none;
+        }
+
+        .message-container.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #c2185b;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #424242;
+            text-align: center;
+        }
+
+        .message-text p {
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #d81b60;
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatHeart 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: translateY(-20px) rotate(10deg);
+                opacity: 1;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 12px 35px;
+                font-size: 1rem;
+            }
+            
+            .message-container {
+                padding: 30px 20px;
+            }
+            
+            .message-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container" id="mainContainer">
+        <img src="https://image.qwenlm.ai/public_source/45b5f747-1ad8-4fda-915d-c17207030ed8/118b122cd-74b1-4795-955d-e5443c5da673.png" alt="Цветы" class="hero-image">
+        
+        <h1 class="title">С 8 Марта, Ирюсик! 💐</h1>
+        
+        <p class="question">Будешь ли ты со мной всегда?</p>
+        
+        <div class="buttons-container">
+            <button class="btn btn-yes" onclick="handleYes()">Да</button>
+            <button class="btn btn-yes" onclick="handleYes()">Да</button>
+        </div>
+        
+        <div class="message-container" id="message">
+            <h2 class="message-title">Моя дорогая Ирюсик! 💕</h2>
+            <div class="message-text">
+                <p>В этот волшебный весенний день хочу сказать тебе самые тёплые и искренние слова!</p>
+                <p>Ты — как самый прекрасный цветок, который расцветает и дарит миру свою красоту и нежность. Твоя улыбка способна осветить даже самый тёмный день, а твои глаза сияют ярче всех звёзд на небе.</p>
+                <p>Ты невероятная, нежная, заботливая и самая красивая девушка на свете! С тобой каждый момент становится особенным, а жизнь наполняется яркими красками, теплом и смыслом.</p>
+                <p>Желаю тебе бесконечного счастья, любви, вдохновения и исполнения всех самых заветных желаний! Пусть каждый день приносит только радость, улыбки и приятные сюрпризы!</p>
+                <p>Ты заслуживаешь всего самого лучшего в этом мире! 🌸💖</p>
+            </div>
+            <p class="signature">С любовью, твой Иля ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts for yes response
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartSymbols = ['💕', '💖', '💗', '💓', '💞', '💘', '❤️', '🌸', '🌹'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(heart);
+                }, i * 100);
+            }
+        }
+
+        // Handle YES button click
+        function handleYes() {
+            const message = document.getElementById('message');
+            const buttons = document.querySelector('.buttons-container');
+            const question = document.querySelector('.question');
+            
+            // Create hearts
+            createFloatingHearts();
+            
+            // Hide buttons and question
+            buttons.classList.add('hidden');
+            question.classList.add('hidden');
+            
+            // Show message
+            message.classList.add('show');
+            
+            // Scroll to message
+            setTimeout(() => {
+                message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 600);
+        }
+    </script>
+</body>
+</html>
